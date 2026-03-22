@@ -4,6 +4,8 @@ from app.core.database import get_db
 from app.schemas.appointment import AvailabilityCheck, AvailabilityResponse
 from app.services import booking_service
 from app.schemas.appointment import AppointmentCreate, AppointmentResponse
+from app.services.notification_service import send_whatsapp
+from sqlalchemy.testing.pickleable import User
 
 router = APIRouter()
 
@@ -33,8 +35,11 @@ def check_availability(check: AvailabilityCheck, db: Session = Depends(get_db)):
 def book_appointment(appointment: AppointmentCreate, db: Session = Depends(get_db)):
     try:
         new_appointment = booking_service.create_appointment(db, appointment)
+        # Send confirmation
+        user = db.query(User).filter(User.phone_number == appointment.user_phone).first()
+        if user:
+            msg = f"✅ Booking confirmed!\n\nYour {new_appointment.appointment_date} session is booked. We'll remind you 24 hours before."
+            send_whatsapp(user.phone_number, msg)
         return new_appointment
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
-    except Exception as e:
-        raise HTTPException(status_code=500, detail="Booking failed")

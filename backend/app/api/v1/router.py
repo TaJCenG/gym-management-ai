@@ -1,5 +1,5 @@
 from fastapi import APIRouter
-from app.api.v1.endpoints import auth, appointments, memberships, trainers, gym_classes, admin, analytics, users
+from app.api.v1.endpoints import auth, appointments, memberships, trainers, gym_classes, admin, analytics, users, notifications
 # add users
 # ...
 
@@ -14,3 +14,4 @@ api_router.include_router(gym_classes.router, prefix="/classes", tags=["classes"
 api_router.include_router(admin.router, prefix="/admin", tags=["admin"])
 api_router.include_router(analytics.router, prefix="/analytics", tags=["analytics"])
 api_router.include_router(memberships.router, prefix="/memberships", tags=["memberships"])
+api_router.include_router(notifications.router, prefix="/notifications", tags=["notifications"])
