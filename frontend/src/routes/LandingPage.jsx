@@ -46,21 +46,26 @@ const LandingPage = () => {
   };
 
   return (
-    <div style={backgroundStyle}>
-      <div style={overlayStyle}>
-        <h1 style={titleStyle}>FitGym AI</h1>
-        <p style={subtitleStyle}>Your personal AI fitness assistant</p>
-        <Link to="/booking">
-          <button
-            style={buttonStyle}
-            onMouseEnter={(e) => (e.target.style.backgroundColor = '#c82333')}
-            onMouseLeave={(e) => (e.target.style.backgroundColor = '#e63946')}
-          >
-            Book Free Trial
-          </button>
-        </Link>
+      <div style={backgroundStyle}>
+        <div style={overlayStyle}>
+          <h1 style={titleStyle}>FitGym AI</h1>
+          <p style={subtitleStyle}>Your personal AI fitness assistant</p>
+          <Link to="/booking">
+            <button
+                style={buttonStyle}
+                onMouseEnter={(e) => (e.target.style.backgroundColor = '#c82333')}
+                onMouseLeave={(e) => (e.target.style.backgroundColor = '#e63946')}
+            >
+              Book Free Trial
+            </button>
+          </Link>
+          <Link to="/ai-chat">
+            <button className="..." style={buttonStyle}>
+              Talk to AI Assistant
+            </button>
+          </Link>
+        </div>
       </div>
-    </div>
   );
 };
 

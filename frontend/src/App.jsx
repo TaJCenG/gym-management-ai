@@ -10,7 +10,7 @@ import AdminTrainers from './routes/Admin/Trainers';
 import AdminClasses from './routes/Admin/gym_class.jsx';
 import AdminMemberships from "./routes/Admin/Memberships.jsx";
 import {Toaster} from "react-hot-toast";
-
+import AIChat from "./routes/AIChat";
 function App() {
   return (
     <Router>
@@ -24,6 +24,7 @@ function App() {
           <Route path="/admin/trainers" element={<ProtectedAdminRoute><AdminTrainers /></ProtectedAdminRoute>} />
           <Route path="/admin/gym_class" element={<ProtectedAdminRoute><AdminClasses /></ProtectedAdminRoute>} />
           <Route path="/admin/memberships" element={<ProtectedAdminRoute><AdminMemberships /></ProtectedAdminRoute>} />
+          <Route path="/ai-chat" element={<AIChat />} />
         </Routes>
       </AdminAuthProvider>
     </Router>

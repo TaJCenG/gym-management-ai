@@ -19,7 +19,8 @@ class Settings(BaseSettings):
     JWT_ACCESS_TOKEN_EXPIRE_MINUTES: int = int(os.getenv("JWT_ACCESS_TOKEN_EXPIRE_MINUTES", "30"))
 
     # OpenAI (placeholders)
-    OPENAI_API_KEY: str = os.getenv("OPENAI_API_KEY", "")
+    # NVIDIA
+    NVIDIA_API_KEY: str = os.getenv("NVIDIA_API_KEY", "")
 
     # Twilio
     TWILIO_ACCOUNT_SID: str = os.getenv("TWILIO_ACCOUNT_SID", "")
