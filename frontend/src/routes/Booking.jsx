@@ -25,23 +25,6 @@ const Booking = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
-  const backgroundStyle = {
-    backgroundImage: `url('https://images.unsplash.com/photo-1576678927484-cc907957088c?q=80&w=1887&auto=format&fit=crop')`,
-    backgroundSize: 'cover',
-    backgroundPosition: 'center',
-    minHeight: '100vh',
-    padding: '2rem',
-  };
-
-  const overlayStyle = {
-    backgroundColor: 'rgba(5, 5, 25, 0.9)', // was 0.9
-    borderRadius: '212px',
-    padding: '2rem',
-    maxWidth: '800px',
-    margin: '0 auto',
-    boxShadow: '0 4px 20px rgba(10,0,0,0.2)',
-  };
-
   const handleUserChange = (e) => {
     setUserData({ ...userData, [e.target.name]: e.target.value });
   };
@@ -127,108 +110,113 @@ const Booking = () => {
   };
 
   return (
-    <div style={backgroundStyle}>
-      <div style={overlayStyle}>
-        <h1 className="text-3xl font-bold mb-6">Book Your Trial Session</h1>
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 py-12">
+      <div className="container mx-auto px-4">
+        <div className="bg-white rounded-2xl shadow-xl p-6 md:p-8 max-w-2xl mx-auto">
+          <h1 className="text-3xl font-bold text-gray-800 mb-6">Book Your Trial Session</h1>
 
-        {step === 1 && (
-          <div className="space-y-6">
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
-                Booking Type
-              </label>
-              <div className="flex space-x-4">
-                <button
-                  onClick={() => setBookingType('trainer')}
-                  className={`px-4 py-2 rounded-md ${
-                    bookingType === 'trainer'
-                      ? 'bg-blue-600 text-white'
-                      : 'bg-gray-200 text-gray-700'
-                  }`}
-                >
-                  Personal Trainer
-                </button>
-                <button
-                  onClick={() => setBookingType('class')}
-                  className={`px-4 py-2 rounded-md ${
-                    bookingType === 'class'
-                      ? 'bg-blue-600 text-white'
-                      : 'bg-gray-200 text-gray-700'
-                  }`}
-                >
-                  Group Class
-                </button>
+          {step === 1 && (
+            <div className="space-y-6">
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-2">Booking Type</label>
+                <div className="flex space-x-4">
+                  <button
+                    onClick={() => setBookingType('trainer')}
+                    className={`px-6 py-2 rounded-full font-medium transition ${
+                      bookingType === 'trainer'
+                        ? 'bg-blue-600 text-white shadow-md'
+                        : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
+                    }`}
+                  >
+                    Personal Trainer
+                  </button>
+                  <button
+                    onClick={() => setBookingType('class')}
+                    className={`px-6 py-2 rounded-full font-medium transition ${
+                      bookingType === 'class'
+                        ? 'bg-blue-600 text-white shadow-md'
+                        : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
+                    }`}
+                  >
+                    Group Class
+                  </button>
+                </div>
               </div>
+
+              {bookingType === 'trainer' ? (
+                <TrainerSelector
+                  selectedTrainerId={selectedTrainerId}
+                  onSelect={setSelectedTrainerId}
+                />
+              ) : (
+                <ClassSelector
+                  selectedClassId={selectedClassId}
+                  onSelect={setSelectedClassId}
+                />
+              )}
+
+              <CustomDatePicker
+                selectedDate={selectedDate}
+                onDateChange={setSelectedDate}
+              />
+
+              <TimeSlotPicker
+                selectedTime={selectedTime}
+                onTimeChange={setSelectedTime}
+              />
+
+              {error && <div className="text-red-500 text-sm">{error}</div>}
+
+              <button
+                onClick={checkAvailabilityHandler}
+                disabled={loading}
+                className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-4 rounded-lg transition disabled:opacity-50"
+              >
+                {loading ? 'Checking...' : 'Check Availability'}
+              </button>
             </div>
+          )}
 
-            {bookingType === 'trainer' ? (
-              <TrainerSelector
-                selectedTrainerId={selectedTrainerId}
-                onSelect={setSelectedTrainerId}
-              />
-            ) : (
-              <ClassSelector
-                selectedClassId={selectedClassId}
-                onSelect={setSelectedClassId}
-              />
-            )}
+          {step === 2 && (
+            <div className="space-y-6">
+              <h2 className="text-xl font-semibold text-gray-800">Your Details</h2>
+              <UserDetailsForm userData={userData} onChange={handleUserChange} />
+              {error && <div className="text-red-500 text-sm">{error}</div>}
+              <button
+                onClick={handleBooking}
+                disabled={loading}
+                className="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-3 px-4 rounded-lg transition disabled:opacity-50"
+              >
+                {loading ? 'Booking...' : 'Confirm Booking'}
+              </button>
+              <button
+                onClick={() => setStep(1)}
+                className="w-full bg-gray-200 hover:bg-gray-300 text-gray-700 font-semibold py-3 px-4 rounded-lg transition"
+              >
+                Back
+              </button>
+            </div>
+          )}
 
-            <CustomDatePicker
-              selectedDate={selectedDate}
-              onDateChange={setSelectedDate}
-            />
-
-            <TimeSlotPicker
-              selectedTime={selectedTime}
-              onTimeChange={setSelectedTime}
-            />
-
-            {error && <div className="text-red-500">{error}</div>}
-
-            <button
-              onClick={checkAvailabilityHandler}
-              disabled={loading}
-              className="w-full bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 disabled:bg-gray-400"
-            >
-              {loading ? 'Checking...' : 'Check Availability'}
-            </button>
-          </div>
-        )}
-
-        {step === 2 && (
-          <div className="space-y-6">
-            <h2 className="text-xl font-semibold">Your Details</h2>
-            <UserDetailsForm userData={userData} onChange={handleUserChange} />
-            {error && <div className="text-red-500">{error}</div>}
-            <button
-              onClick={handleBooking}
-              disabled={loading}
-              className="w-full bg-green-600 text-white py-2 px-4 rounded-md hover:bg-green-700 disabled:bg-gray-400"
-            >
-              {loading ? 'Booking...' : 'Confirm Booking'}
-            </button>
-            <button
-              onClick={() => setStep(1)}
-              className="w-full bg-gray-300 text-gray-700 py-2 px-4 rounded-md hover:bg-gray-400"
-            >
-              Back
-            </button>
-          </div>
-        )}
-
-        {step === 3 && (
-          <div className="text-center space-y-4">
-            <h2 className="text-2xl font-bold text-green-600">Booking Confirmed!</h2>
-            <p>Your trial session has been booked successfully.</p>
-            <p>A confirmation message will be sent to your WhatsApp (once integrated).</p>
-            <button
-              onClick={() => navigate('/')}
-              className="bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700"
-            >
-              Return to Home
-            </button>
-          </div>
-        )}
+          {step === 3 && (
+            <div className="text-center space-y-4">
+              <div className="bg-green-100 text-green-700 p-4 rounded-full w-20 h-20 mx-auto flex items-center justify-center">
+                <svg className="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                </svg>
+              </div>
+              <h2 className="text-2xl font-bold text-green-600">Booking Confirmed!</h2>
+              <p className="text-gray-600">Your trial session has been booked successfully.</p>
+              <p className="text-gray-600">A confirmation message will be sent to your WhatsApp.</p>
+              <button
+                onClick={() => navigate('/')}
+                className="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-6 rounded-lg transition"
+              >
+                Return to Home
+              </button>
+            </div>
+          )}
+        </div>
       </div>
     </div>
   );

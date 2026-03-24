@@ -43,37 +43,36 @@ const AIChat = () => {
   };
 
   return (
-    <div style={{ height: '100vh', display: 'flex', flexDirection: 'column' }}>
-      <div style={{ flex: 1, overflowY: 'auto', padding: '1rem' }}>
+    <div className="flex flex-col h-screen bg-gradient-to-br from-blue-50 to-indigo-100">
+      <div className="flex-1 overflow-y-auto p-4">
         {messages.map((msg, idx) => (
-          <div key={idx} style={{ textAlign: msg.isUser ? 'right' : 'left', margin: '0.5rem 0' }}>
-            <div style={{
-              display: 'inline-block',
-              padding: '0.5rem 1rem',
-              borderRadius: '12px',
-              backgroundColor: msg.isUser ? '#007bff' : '#e9ecef',
-              color: msg.isUser ? 'white' : 'black',
-              maxWidth: '70%'
-            }}>
+          <div key={idx} className={`flex ${msg.isUser ? 'justify-end' : 'justify-start'} mb-4`}>
+            <div className={`max-w-[70%] rounded-lg px-4 py-2 ${msg.isUser ? 'bg-blue-600 text-white' : 'bg-white text-gray-800 shadow'}`}>
               {msg.text}
             </div>
           </div>
         ))}
-        {loading && <div style={{ textAlign: 'left' }}><em>AI is typing...</em></div>}
+        {loading && <div className="text-gray-500 italic">AI is typing...</div>}
         <div ref={messagesEndRef} />
       </div>
-      <div style={{ padding: '1rem', borderTop: '1px solid #ddd', display: 'flex' }}>
-        <input
-          type="text"
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
-          onKeyPress={(e) => e.key === 'Enter' && sendMessage()}
-          placeholder="Type your message..."
-          style={{ flex: 1, padding: '0.5rem', border: '1px solid #ccc', borderRadius: '4px' }}
-        />
-        <button onClick={sendMessage} style={{ marginLeft: '0.5rem', padding: '0.5rem 1rem' }}>
-          Send
-        </button>
+      <div className="border-t bg-white p-4">
+        <div className="flex gap-2 max-w-3xl mx-auto">
+          <input
+            type="text"
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            onKeyPress={(e) => e.key === 'Enter' && sendMessage()}
+            placeholder="Type your message..."
+            className="flex-1 border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
+          <button
+            onClick={sendMessage}
+            disabled={loading}
+            className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg transition disabled:opacity-50"
+          >
+            Send
+          </button>
+        </div>
       </div>
     </div>
   );
