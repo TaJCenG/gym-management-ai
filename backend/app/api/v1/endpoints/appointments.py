@@ -5,8 +5,7 @@ from app.schemas.appointment import AvailabilityCheck, AvailabilityResponse
 from app.services import booking_service
 from app.schemas.appointment import AppointmentCreate, AppointmentResponse
 from app.services.notification_service import send_whatsapp
-from sqlalchemy.testing.pickleable import User
-
+from app.models.user import User
 router = APIRouter()
 
 
